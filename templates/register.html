@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | BusGo{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-visual">
+        <div class="auth-visual-content">
+            <div class="auth-brand">BUSGO JOURNEY EXPERIENCE</div>
+
+            <h1>Your next journey begins with BusGo.</h1>
+
+            <p>
+                Create your account to discover destinations,
+                reserve your seats and manage your journeys.
+            </p>
+
+            <div class="travel-illustration">
+                <div class="travel-sun"></div>
+                <div class="travel-road"></div>
+                <div class="travel-bus">🚌</div>
+                <div class="travel-location location-one">Mumbai</div>
+                <div class="travel-location location-two">Your Destination</div>
+            </div>
+
+            <div class="auth-visual-footer">
+                Travel smarter. Travel with BusGo.
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-form-card">
+
+            <a href="{{ url_for('home') }}" class="auth-back">
+                ← Back to Home
+            </a>
+
+            <div class="auth-heading">
+                <span class="auth-small-label">GET STARTED</span>
+                <h2>Create your account</h2>
+                <p>Join BusGo and make your travel easier.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <div class="auth-input-group">
+                    <label>Full Name</label>
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="you@example.com"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label>Password</label>
+                    <input type="password"
+                           name="password"
+                           id="registerPassword"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label>Confirm Password</label>
+                    <input type="password"
+                           name="confirm_password"
+                           id="confirmPassword"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign In</a>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

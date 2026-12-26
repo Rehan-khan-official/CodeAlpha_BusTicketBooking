@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}BusGo | Your Journey, Our Priority{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">✦ Travel smarter with BusGo</span>
+
+        <h1>
+            Your Journey,<br>
+            <span>Our Priority.</span>
+        </h1>
+
+        <p>
+            Discover comfortable journeys, explore destinations
+            and book your bus tickets with confidence.
+        </p>
+
+    </div>
+
+    <div class="search-panel">
+
+        <form action="{{ url_for('search_buses') }}" method="POST">
+
+            <div class="input-group">
+                <label>FROM</label>
+                <input type="text" name="source"
+                       placeholder="Enter departure city" required>
+            </div>
+
+            <div class="input-group">
+                <label>TO</label>
+                <input type="text" name="destination"
+                       placeholder="Enter destination" required>
+            </div>
+
+            <div class="input-group">
+                <label>TRAVEL DATE</label>
+                <input type="date" name="travel_date" required>
+            </div>
+
+            <button type="submit" class="search-button">
+                Search Buses →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="features-section" id="popular-routes">
+
+    <div class="section-heading">
+        <span>EXPLORE WITH BUSGO</span>
+        <h2>Popular Travel Routes</h2>
+        <p>Find your next destination and start your journey.</p>
+    </div>
+
+    <div class="route-grid">
+
+        <div class="route-card">
+            <div class="route-icon">🏙️</div>
+            <h3>Mumbai → Pune</h3>
+            <p>Explore comfortable intercity travel.</p>
+            <span>Starting from ₹450</span>
+        </div>
+
+        <div class="route-card">
+            <div class="route-icon">🌆</div>
+            <h3>Pune → Mumbai</h3>
+            <p>Connect two vibrant cities.</p>
+            <span>Starting from ₹500</span>
+        </div>
+
+        <div class="route-card">
+            <div class="route-icon">🌴</div>
+            <h3>Mumbai → Ratnagiri</h3>
+            <p>Discover the beautiful Konkan region.</p>
+            <span>Starting from ₹850</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="benefits-section">
+
+    <div class="section-heading">
+        <span>WHY BUSGO?</span>
+        <h2>Travel with confidence.</h2>
+    </div>
+
+    <div class="benefit-grid">
+
+        <div class="benefit-card">
+            <div class="benefit-icon">✦</div>
+            <h3>Easy Booking</h3>
+            <p>A simple and convenient ticket-booking experience.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">♧</div>
+            <h3>Secure Experience</h3>
+            <p>Account authentication and protected user details.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">↗</div>
+            <h3>Convenient Travel</h3>
+            <p>Explore routes and compare available bus options.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

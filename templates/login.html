@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Login | BusGo{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-visual">
+        <div class="auth-visual-content">
+            <div class="auth-brand">BUSGO JOURNEY EXPERIENCE</div>
+
+            <h1>Every great journey starts with a simple step.</h1>
+
+            <p>
+                Sign in to access your travel experience,
+                manage your reservations and explore new destinations.
+            </p>
+
+            <div class="travel-illustration">
+                <div class="travel-sun"></div>
+                <div class="travel-road"></div>
+                <div class="travel-bus">🚌</div>
+                <div class="travel-location location-one">Mumbai</div>
+                <div class="travel-location location-two">Your Destination</div>
+            </div>
+
+            <div class="auth-visual-footer">
+                Travel smarter. Travel with BusGo.
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+
+        <div class="auth-form-card">
+
+            <a href="{{ url_for('home') }}" class="auth-back">
+                ← Back to Home
+            </a>
+
+            <div class="auth-heading">
+                <span class="auth-small-label">WELCOME BACK</span>
+                <h2>Sign in to BusGo</h2>
+                <p>Enter your account details to continue.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="auth-input-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="you@example.com"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label>Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password"
+                               name="password"
+                               id="loginPassword"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('loginPassword', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Sign In →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create Account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

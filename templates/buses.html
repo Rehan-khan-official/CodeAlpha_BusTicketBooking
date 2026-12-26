@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Available Buses | BusGo{% endblock %}
+
+{% block content %}
+
+<section class="results-hero">
+    <div class="results-heading">
+        <span class="results-tag">BUSGO JOURNEY SEARCH</span>
+        <h1>Find Your Perfect <span>Journey.</span></h1>
+        <p>Explore your available travel options and choose your next journey.</p>
+    </div>
+</section>
+
+<section class="results-container">
+
+    <div class="results-topbar">
+        <div>
+            <h2>Available Buses</h2>
+            <p>Bus services matching your selected route.</p>
+        </div>
+
+        <a href="{{ url_for('home') }}#search" class="modify-search">
+            ← Modify Search
+        </a>
+    </div>
+
+    {% if buses %}
+
+        <div class="bus-list">
+
+            {% for bus in buses %}
+
+            <article class="bus-card">
+
+                <div class="bus-card-top">
+
+                    <div class="operator-info">
+                        <div class="operator-icon">🚌</div>
+
+                        <div>
+                            <h3>{{ bus.bus_name }}</h3>
+                            <span class="operator-label">Bus Service</span>
+                        </div>
+                    </div>
+
+                    <span class="service-badge">Available Service</span>
+
+                </div>
+
+                <div class="journey-details">
+
+                    <div class="journey-point">
+                        <span class="time-label">DEPARTURE</span>
+                        <h2>{{ bus.departure_time }}</h2>
+                        <p>{{ bus.source }}</p>
+                    </div>
+
+                    <div class="journey-middle">
+                        <span class="duration-text">Calculating...</span>
+                        <div class="journey-line">
+                            <span class="journey-dot"></span>
+                            <span class="journey-dash"></span>
+                            <span class="journey-dot"></span>
+                        </div>
+                        <span class="journey-label">Direct Journey</span>
+                    </div>
+
+                    <div class="journey-point arrival-point">
+                        <span class="time-label">ARRIVAL</span>
+                        <h2>{{ bus.arrival_time }}</h2>
+                        <p>{{ bus.destination }}</p>
+                    </div>
+
+                </div>
+
+                <div class="bus-card-bottom">
+
+                    <div class="bus-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">💺</span>
+                            <div>
+                                <strong>{{ bus.total_seats }}</strong>
+                                <small>Total Seats</small>
+                            </div>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-icon">🛡️</span>
+                            <div>
+                                <strong>BusGo</strong>
+                                <small>Booking platform</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fare-section">
+                        <div>
+                            <small>Ticket fare</small>
+                            <h2>₹{{ "%.0f"|format(bus.fare) }}</h2>
+                        </div>
+
+                        <a href="{{ url_for('select_seats', bus_id=bus.id, travel_date=travel_date) }}"
+                        class="book-button active-book-button">
+                        Select Seats →
+                        </a>
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-results">
+
+            <div class="empty-icon">🔎</div>
+
+            <h2>No Buses Found</h2>
+
+            <p>
+                We couldn't find a bus for this route.
+                Try another source and destination.
+            </p>
+
+            <a href="{{ url_for('home') }}#search" class="search-again-button">
+                Search Another Route
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".bus-card").forEach(function (card) {
+
+        const departure = card.querySelector(".journey-point h2").textContent.trim();
+        const arrival = card.querySelector(".arrival-point h2").textContent.trim();
+        const durationElement = card.querySelector(".duration-text");
+
+        function convertTime(time) {
+            const parts = time.split(":");
+            return Number(parts[0]) * 60 + Number(parts[1]);
+        }
+
+        let start = convertTime(departure);
+        let end = convertTime(arrival);
+
+        // Handle journeys arriving after midnight.
+        if (end < start) {
+            end += 1440;
+        }
+
+        const difference = end - start;
+        const hours = Math.floor(difference / 60);
+        const minutes = difference % 60;
+
+        durationElement.textContent =
+            hours + "h " + minutes + "m";
+
+    });
+
+});
+</script>
+
+{% endblock %}

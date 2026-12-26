@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Select Seats | BusGo{% endblock %}
+
+{% block content %}
+
+<section class="seat-hero">
+    <span class="results-tag">BUSGO SEAT RESERVATION</span>
+    <h1>Choose Your <span>Comfort.</span></h1>
+    <p>Select one or more seats for your journey.</p>
+</section>
+
+<section class="seat-page" data-seat-fare="{{ bus.fare }}">
+
+    <div class="seat-trip-card">
+        <div>
+            <span class="seat-label">YOUR JOURNEY</span>
+            <h2>{{ bus.source }} <span>→</span> {{ bus.destination }}</h2>
+            <p>{{ bus.bus_name }} · {{ travel_date }}</p>
+        </div>
+        <div class="trip-fare">
+            <small>PRICE PER SEAT</small>
+            <strong>₹{{ "%.0f"|format(bus.fare) }}</strong>
+        </div>
+    </div>
+
+    <div class="seat-booking-layout">
+
+        <div class="seat-map-card">
+
+            <div class="seat-map-heading">
+                <div>
+                    <h2>Select your seats</h2>
+                    <p>Choose your preferred seats below.</p>
+                </div>
+                <span class="seat-count">{{ bus.total_seats }} Seats</span>
+            </div>
+
+            <div class="seat-legend">
+                <span><i class="legend-box available-legend"></i> Available</span>
+                <span><i class="legend-box selected-legend"></i> Selected</span>
+                <span><i class="legend-box booked-legend"></i> Booked</span>
+            </div>
+
+            <div class="bus-interior">
+
+                <div class="driver-area">
+                    <span>FRONT OF BUS</span>
+                    <div class="steering">◉</div>
+                </div>
+
+                <div class="seat-grid">
+
+                    {% for row in range((bus.total_seats + 3) // 4) %}
+                    <div class="seat-row">
+
+                        {% for col in range(4) %}
+                        {% set seat = row * 4 + col + 1 %}
+
+                        {% if seat <= bus.total_seats %}
+
+                            {% if seat in booked_seats %}
+                            <button type="button"
+                                    class="seat booked"
+                                    disabled
+                                    title="Seat {{ seat }} is already booked">
+                                <span>✕</span>
+                                <small>{{ seat }}</small>
+                            </button>
+                            {% else %}
+                            <button type="button"
+                                    class="seat available"
+                                    data-seat="{{ seat }}"
+                                    onclick="toggleSeat(this)">
+                                <span>✓</span>
+                                <small>{{ seat }}</small>
+                            </button>
+                            {% endif %}
+
+                        {% endif %}
+                        {% endfor %}
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="bus-back">REAR OF BUS</div>
+
+            </div>
+        </div>
+
+        <aside class="booking-summary">
+
+            <span class="seat-label">YOUR SELECTION</span>
+            <h2>Booking Summary</h2>
+
+            <div class="summary-route">
+                <strong>{{ bus.source }}</strong>
+                <span>→</span>
+                <strong>{{ bus.destination }}</strong>
+            </div>
+
+            <p class="summary-date">{{ travel_date }}</p>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-detail">
+                <span>Available seats</span>
+                <strong>{{ bus.total_seats - booked_seats|length }}</strong>
+            </div>
+
+            <div class="summary-detail">
+                <span>Selected seats</span>
+                <strong id="selected-count">0</strong>
+            </div>
+
+            <div class="selected-seat-display">
+                <small>YOUR SEAT NUMBERS</small>
+                <p id="selected-numbers">No seats selected</p>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="total-fare">
+                <span>Total Amount</span>
+                <strong id="total-fare">₹0</strong>
+            </div>
+
+            <form method="POST" action="{{ url_for('confirm_booking') }}"
+                  id="booking-form">
+
+                <input type="hidden" name="bus_id" value="{{ bus.id }}">
+                <input type="hidden" name="travel_date" value="{{ travel_date }}">
+                <input type="hidden" name="selected_seats" id="selected-seats-input">
+
+                <button type="submit"
+                        class="confirm-seat-button"
+                        id="confirm-button"
+                        disabled>
+                    Continue to Booking →
+                </button>
+
+            </form>
+
+            <p class="summary-note">
+                Your seats are not reserved until booking is confirmed.
+            </p>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<script>
+const seatFare = Number(
+    document.querySelector(".seat-page").dataset.seatFare
+);
+
+const selectedSeats = new Set();
+
+function toggleSeat(button) {
+
+    const seatNumber = Number(button.dataset.seat);
+
+    if (selectedSeats.has(seatNumber)) {
+        selectedSeats.delete(seatNumber);
+        button.classList.remove("selected");
+    } else {
+        selectedSeats.add(seatNumber);
+        button.classList.add("selected");
+    }
+
+    updateSummary();
+}
+
+function updateSummary() {
+
+    const seats = [...selectedSeats].sort((a, b) => a - b);
+    const count = seats.length;
+    const total = count * seatFare;
+
+    document.getElementById("selected-count").textContent = count;
+
+    document.getElementById("selected-numbers").textContent =
+        count ? seats.join(", ") : "No seats selected";
+
+    document.getElementById("total-fare").textContent =
+        "₹" + total.toLocaleString("en-IN");
+
+    document.getElementById("selected-seats-input").value =
+        seats.join(",");
+
+    document.getElementById("confirm-button").disabled =
+        count === 0;
+}
+</script>
+
+{% endblock %}

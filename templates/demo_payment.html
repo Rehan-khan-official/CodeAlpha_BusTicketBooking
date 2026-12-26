@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="payment-page">
+
+    <div class="payment-container">
+
+        <div class="payment-header">
+            <span class="payment-label">BUSGO SECURE CHECKOUT</span>
+            <h1>Complete Your Booking</h1>
+            <p>Choose a payment method to continue.</p>
+        </div>
+
+        <div class="demo-notice">
+            <strong>DEMO MODE</strong>
+            <p>This is a simulated payment. No real money will be deducted.</p>
+        </div>
+
+        <div class="payment-layout">
+
+            <div class="payment-method-card">
+
+                <h2>Select Payment Method</h2>
+
+                <form method="POST"
+                      action="{{ url_for('process_demo_payment', reservation_id=reservation.id) }}">
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="payment_method"
+                               value="UPI"
+                               checked>
+                        <span>
+                            <strong>UPI</strong>
+                            <small>Simulated UPI payment</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="payment_method"
+                               value="CARD">
+                        <span>
+                            <strong>Debit / Credit Card</strong>
+                            <small>Simulated card payment</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="payment_method"
+                               value="WALLET">
+                        <span>
+                            <strong>Wallet</strong>
+                            <small>Simulated wallet payment</small>
+                        </span>
+                    </label>
+
+                    <div class="demo-payment-actions">
+
+                        <button type="submit"
+                                name="payment_action"
+                                value="SUCCESS"
+                                class="pay-button">
+                            Simulate Successful Payment
+                        </button>
+
+                        <button type="submit"
+                                name="payment_action"
+                                value="FAILURE"
+                                class="fail-button">
+                            Simulate Failed Payment
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="payment-summary">
+
+                <h2>Booking Summary</h2>
+
+                <div class="summary-row">
+                    <span>Booking Reference</span>
+                    <strong>{{ reservation.booking_ref }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Bus</span>
+                    <strong>{{ reservation.bus_name }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Route</span>
+                    <strong>
+                        {{ reservation.source }} →
+                        {{ reservation.destination }}
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Travel Date</span>
+                    <strong>{{ reservation.travel_date }}</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <strong>₹{{ "%.2f"|format(reservation.total_fare) }}</strong>
+                </div>
+
+                <p class="payment-disclaimer">
+                    This checkout is for project demonstration only.
+                    No actual payment is processed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

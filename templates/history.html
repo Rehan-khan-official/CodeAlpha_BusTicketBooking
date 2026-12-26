@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings | BusGo{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <span class="eyebrow">YOUR TRAVEL SPACE</span>
+    <h1>My <em>bookings.</em></h1>
+    <p>All your journeys, together in one place.</p>
+</div>
+
+{% if bookings %}
+
+<div class="history-list">
+
+    {% for b in bookings %}
+
+    <article class="history-card">
+
+        <div class="history-main">
+
+            <span class="status {{ b.status|lower }}">
+                {{ b.status }}
+            </span>
+
+            <h3>
+                {{ b.source }}
+                <em>→</em>
+                {{ b.destination }}
+            </h3>
+
+            <p>{{ b.bus_name }}</p>
+
+            <small>
+                Travel Date: {{ b.travel_date }}
+                · Departure: {{ b.departure_time }}
+                · Arrival: {{ b.arrival_time }}
+            </small>
+
+            <br>
+
+            <small>
+                Seat Numbers: {{ b.seat_numbers or "No seats" }}
+            </small>
+
+            <br>
+
+            <small>
+                Total Passengers: {{ b.total_seats }}
+            </small>
+
+        </div>
+
+        <div class="history-side">
+
+            <strong>
+                ₹{{ "%.0f"|format(b.total_fare) }}
+            </strong>
+
+            <small>
+                Booking Ref: {{ b.booking_ref }}
+            </small>
+
+            <a class="btn btn-primary"
+               href="{{ url_for('view_ticket', reservation_id=b.reservation_id) }}">
+                View Ticket →
+            </a>
+
+            {% if b.status == "CONFIRMED" %}
+
+<form method="POST"
+      action="{{ url_for('cancel_booking', reservation_id=b.reservation_id) }}"
+      class="cancel-booking-form">
+
+    <button type="button"
+            class="cancel-booking-btn"
+            onclick="openCancelModal(this.form)">
+        Cancel Booking
+    </button>
+
+</form>
+
+{% endif %}
+
+        </div>
+
+        <!-- PAYMENT INFORMATION -->
+        <div class="history-payment-details">
+
+            <h4>Payment Information</h4>
+
+            <p>
+                <span>Payment Status</span>
+                <strong>{{ b.payment_status or "N/A" }}</strong>
+            </p>
+
+            <p>
+                <span>Payment Method</span>
+                <strong>{{ b.payment_method or "N/A" }}</strong>
+            </p>
+
+            <p>
+                <span>Transaction ID</span>
+                <strong>{{ b.transaction_id or "N/A" }}</strong>
+            </p>
+
+            <p>
+                <span>Payment Date</span>
+                <strong>{{ b.paid_at or "N/A" }}</strong>
+            </p>
+
+            <small>
+                DEMO PAYMENT – NO REAL MONEY DEDUCTED
+            </small>
+
+        </div>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <h2>No bookings yet</h2>
+
+    <p>Your next journey is waiting for you.</p>
+
+    <a class="btn btn-primary" href="{{ url_for('home') }}">
+        Find a Bus
+    </a>
+
+</div>
+
+{% endif %}
+
+<!-- BUSGO CANCELLATION MODAL -->
+<div class="cancel-modal-overlay" id="cancelModal">
+
+    <div class="cancel-modal">
+
+        <div class="cancel-modal-icon">
+            !
+        </div>
+
+        <span class="cancel-modal-label">BUSGO BOOKING</span>
+
+        <h2>Cancel your journey?</h2>
+
+        <p>
+            Are you sure you want to cancel this booking?
+            Your selected seats will become available again.
+        </p>
+
+        <div class="cancel-modal-warning">
+            Your demo payment will not be automatically refunded.
+        </div>
+
+        <div class="cancel-modal-actions">
+
+            <button type="button"
+                    class="keep-booking-btn"
+                    onclick="closeCancelModal()">
+                Keep Booking
+            </button>
+
+            <button type="button"
+                    class="confirm-cancel-btn"
+                    onclick="confirmCancellation()">
+                Yes, Cancel Booking
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    let selectedCancelForm = null;
+
+    function openCancelModal(form) {
+        selectedCancelForm = form;
+        document.getElementById("cancelModal").classList.add("active");
+    }
+
+    function closeCancelModal() {
+        document.getElementById("cancelModal").classList.remove("active");
+        selectedCancelForm = null;
+    }
+
+    function confirmCancellation() {
+        if (selectedCancelForm) {
+            selectedCancelForm.submit();
+        }
+    }
+</script>
+
+{% endblock %}

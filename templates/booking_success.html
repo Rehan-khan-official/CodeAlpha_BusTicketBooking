@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Successful | BusGo{% endblock %}
+
+{% block content %}
+
+<section class="success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <span class="success-label">BUSGO BOOKING CONFIRMATION</span>
+
+        <h1>Booking Successful!</h1>
+
+        <p class="success-message">
+            Congratulations! Your bus reservation has been confirmed.
+        </p>
+
+        <!-- BOOKING REFERENCE -->
+        <div class="success-reference">
+            <small>YOUR BOOKING REFERENCE</small>
+            <h2>{{ reservation.booking_ref }}</h2>
+        </div>
+
+        <!-- BOOKING AMOUNT -->
+        <div class="success-amount">
+            <span>Total Booking Amount</span>
+            <strong>₹{{ "%.0f"|format(reservation.total_fare) }}</strong>
+        </div>
+
+        <!-- PAYMENT RECEIPT -->
+        <div class="success-payment-details">
+
+            <h3>Payment Receipt</h3>
+
+            <p>
+                <span>Payment Status</span>
+                <strong>{{ reservation.payment_status }}</strong>
+            </p>
+
+            <p>
+                <span>Payment Method</span>
+                <strong>{{ reservation.payment_method or "N/A" }}</strong>
+            </p>
+
+            <p>
+                <span>Transaction ID</span>
+                <strong>{{ reservation.transaction_id or "N/A" }}</strong>
+            </p>
+
+            <p>
+                <span>Payment Date</span>
+                <strong>{{ reservation.paid_at or "N/A" }}</strong>
+            </p>
+
+            <small>
+                DEMO PAYMENT – NO REAL MONEY DEDUCTED
+            </small>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="success-actions">
+
+            <a href="{{ url_for('view_ticket', reservation_id=reservation.id) }}"
+               class="btn btn-primary">
+                View My Ticket →
+            </a>
+
+            <a href="{{ url_for('booking_history') }}"
+               class="btn btn-secondary">
+                My Bookings
+            </a>
+
+        </div>
+
+        <p class="success-footer">
+            Thank you for choosing BusGo. Have a safe journey!
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

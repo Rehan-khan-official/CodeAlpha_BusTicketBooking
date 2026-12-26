@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Your E-Ticket | BusGo{% endblock %}
+
+{% block content %}
+
+<section class="ticket-page">
+
+    <div class="ticket-actions">
+        <a href="{{ url_for('booking_history') }}" class="btn btn-secondary">
+            ← My Bookings
+        </a>
+
+        <button onclick="window.print()" class="btn print-ticket-btn">
+            <span>🖨</span>
+            Print / Save PDF
+        </button>
+    </div>
+
+    <article class="ticket-card">
+
+        <!-- TICKET HEADER -->
+        <header class="ticket-header">
+            <div>
+                <h1>BUS<span>GO</span></h1>
+                <p>YOUR JOURNEY, OUR PRIORITY</p>
+            </div>
+
+            <div class="ticket-status">
+                <span>{{ ticket.status }}</span>
+                <small>BOOKING STATUS</small>
+            </div>
+        </header>
+
+        <!-- BOOKING REFERENCE -->
+        <div class="ticket-title">
+            <span>E-TICKET / BOOKING RECEIPT</span>
+            <h2>{{ ticket.booking_ref }}</h2>
+        </div>
+
+        <!-- ROUTE -->
+        <div class="ticket-route">
+
+            <div>
+                <small>FROM</small>
+                <h2>{{ ticket.source }}</h2>
+            </div>
+
+            <div class="route-arrow">→</div>
+
+            <div>
+                <small>TO</small>
+                <h2>{{ ticket.destination }}</h2>
+            </div>
+
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <!-- JOURNEY DETAILS -->
+        <h3>Journey Details</h3>
+
+        <div class="ticket-details">
+
+            <div>
+                <small>BUS OPERATOR</small>
+                <strong>{{ ticket.bus_name }}</strong>
+            </div>
+
+            <div>
+                <small>TRAVEL DATE</small>
+                <strong>{{ ticket.travel_date }}</strong>
+            </div>
+
+            <div>
+                <small>DEPARTURE</small>
+                <strong>{{ ticket.departure_time }}</strong>
+            </div>
+
+            <div>
+                <small>ARRIVAL</small>
+                <strong>{{ ticket.arrival_time }}</strong>
+            </div>
+
+            <div>
+                <small>PASSENGER NAME</small>
+                <strong>{{ ticket.name }}</strong>
+            </div>
+
+            <div>
+                <small>EMAIL</small>
+                <strong>{{ ticket.email }}</strong>
+            </div>
+
+            <div>
+                <small>PASSENGERS</small>
+                <strong>{{ ticket.total_seats }}</strong>
+            </div>
+
+            <div>
+                <small>SEAT NUMBERS</small>
+                <strong>{{ ticket.seat_numbers or "N/A" }}</strong>
+            </div>
+
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <!-- FARE DETAILS -->
+        <div class="ticket-payment">
+
+            <div>
+                <small>PRICE PER SEAT</small>
+                <strong>₹{{ "%.0f"|format(ticket.fare) }}</strong>
+            </div>
+
+            <div>
+                <small>TOTAL PASSENGERS</small>
+                <strong>{{ ticket.total_seats }}</strong>
+            </div>
+
+            <div class="ticket-total">
+                <small>TOTAL BOOKING AMOUNT</small>
+                <h2>₹{{ "%.0f"|format(ticket.total_fare) }}</h2>
+            </div>
+
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <!-- PAYMENT DETAILS -->
+        <div class="ticket-payment-details">
+
+            <h3>Payment Details</h3>
+
+            <div class="ticket-detail-row">
+                <span>Payment Status</span>
+                <strong>{{ ticket.payment_status }}</strong>
+            </div>
+
+            <div class="ticket-detail-row">
+                <span>Payment Method</span>
+                <strong>{{ ticket.payment_method or "N/A" }}</strong>
+            </div>
+
+            <div class="ticket-detail-row">
+                <span>Transaction ID</span>
+                <strong>{{ ticket.transaction_id or "N/A" }}</strong>
+            </div>
+
+            <div class="ticket-detail-row">
+                <span>Payment Date</span>
+                <strong>{{ ticket.paid_at or "N/A" }}</strong>
+            </div>
+
+            <p class="demo-payment-label">
+                DEMO PAYMENT – NO REAL MONEY DEDUCTED
+            </p>
+
+        </div>
+
+        <!-- TICKET FOOTER -->
+        <div class="ticket-footer">
+            <strong>Thank you for choosing BusGo!</strong>
+            <p>Please keep this ticket with you during your journey.</p>
+            <small>Booking confirmed · BusGo Online Reservation System</small>
+        </div>
+
+    </article>
+
+</section>
+
+{% endblock %}
