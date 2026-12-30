@@ -1,33 +1,90 @@
-# BusGo – CodeAlpha Project 3
+BusGo – Cloud-Based Bus Ticket Booking System
 
-Cloud-Based Online Bus Ticket Booking System. This version runs locally with Flask and SQLite; cloud deployment is a later phase.
+A web-based bus ticket booking application built using Python Flask and SQLite, deployed on AWS EC2.
 
-## Requirements
-- Python 3.10+
-- VS Code (recommended)
+Project Overview
 
-## Setup (Windows PowerShell)
-```powershell
+BusGo allows users to register, log in, search available bus routes, select seats, complete simulated payments, and manage their bookings through a simple web interface.
+
+This project was developed as part of the CodeAlpha Cloud Computing Internship.
+
+Key Features
+
+- User registration and secure password hashing
+- User authentication and session management
+- Bus search by source and destination
+- Travel-date-based seat selection
+- Seat availability checking
+- Double-booking prevention
+- Demo payment simulation (UPI, Card and Wallet)
+- Booking history and digital tickets
+- Booking cancellation
+- Printable ticket receipt
+
+Technology Stack
+
+Component| Technology
+Backend| Python, Flask
+Database| SQLite
+Frontend| HTML, CSS, JavaScript
+Authentication| Werkzeug Password Hashing
+Application Server| Gunicorn
+Web Server| Nginx
+Cloud Platform| AWS EC2
+Operating System| Ubuntu Server 24.04 LTS
+Version Control| Git and GitHub
+
+AWS Deployment Architecture
+
+Browser → AWS EC2 → Nginx → Gunicorn → Flask Application → SQLite
+
+The application was deployed on an Ubuntu EC2 instance. Nginx acts as a reverse proxy and Gunicorn runs the Flask application as a background system service.
+
+Booking and Payment Safety
+
+- Passwords are stored as secure hashes.
+- Confirmed seat uniqueness is enforced using a SQLite partial unique index.
+- Booking confirmation checks seat availability before completing a simulated payment.
+- Demo payments do not process real money.
+
+Installation – Local Setup
+
+1. Clone the repository:
+
+git clone YOUR_GITHUB_REPOSITORY_URL
 cd CodeAlpha_BusTicketBooking
+
+2. Create and activate a virtual environment:
+
 python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
-```
-If PowerShell blocks activation, use Command Prompt:
-```bat
+
+Windows:
+
 venv\Scripts\activate
-```
-Open http://127.0.0.1:5000
 
-## Demo admin login
-- Email: admin@busgo.com
-- Password: Admin@123
+3. Install dependencies:
 
-Change the demo password and Flask secret key before deployment. The database is created automatically in `database/busgo.db` and sample buses are seeded on first run.
+pip install -r requirements.txt
 
-## Main features
-Registration/login, route/date search, seat selection, server-side fare calculation, unique tickets, booking history, cancellation, and an admin dashboard for adding buses and enabling/disabling them.
+4. Run the application:
 
-## Important scope notes
-This is an educational project starter. It does not process real payments, issue refunds, send emails/SMS, or yet use AWS. The seat inventory and booking transaction are protected against duplicate seat allocation in the local SQLite database. Before public deployment, add CSRF protection, stronger secret management, rate limiting, production server configuration, and a proper payment/refund integration.
+python app.py
+
+5. Open "http://127.0.0.1:5000" in your browser.
+
+Important Notes
+
+- This is an internship demonstration project.
+- Payments are simulated; no real transactions are processed.
+- SQLite is used for the demonstration deployment. It is not configured for horizontal scaling.
+- The AWS EC2 instance used for the demonstration has been terminated after testing to avoid ongoing compute charges.
+
+Project Status
+
+Application development and AWS EC2 deployment completed.
+
+Developed By
+
+Rehan Shakil Khan
+
+Cloud Computing | Python | Flask | AWS | Networking | Cybersecurity
